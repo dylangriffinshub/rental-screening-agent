@@ -4923,3 +4923,14 @@ server.listen(port, () => {
     `Realtime model: ${openaiRealtimeModel} using ${openaiRealtimeVoice}`,
   );
 });
+
+// Export internal helpers so the outbound dialer extension (dialer-campaign.js)
+// can reuse the exact same outbound-call wiring without duplicating telephony
+// logic. No runtime behavior change; only adds a module surface.
+module.exports = {
+  buildOutboundCallParams,
+  twilioClient,
+  defaultFromNumber,
+  getVoiceStreamWebSocketUrl,
+  handleStatusCallback: undefined, // dialer has its own status handler
+};
